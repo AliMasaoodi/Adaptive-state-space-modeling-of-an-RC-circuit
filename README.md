@@ -4,11 +4,10 @@ How accurately can we predict capacitor voltage over 3.84 seconds when the gate 
 
 **Nonlinear least squares (NLS) achieved the lowest overall rollout RMSE at 1.80 mV.** Recursive least squares (RLS) came second at 3.11 mV and performed best on step inputs. The compact Mamba model reduced rollout RMSE by 92.76% relative to the fixed model.
 
-[Classical models](01_Classical_RC.ipynb) · [Mamba and model comparison](02_Mamba_RC.ipynb) · [Test metrics](results/all_metrics.csv) · [Figure gallery](Figures Results/)
 
 ## Test results
 
-![Five models compared on voltage prediction and charging coefficient errors](Figures Results/Five_model_metrics.png)
+![Five models compared on voltage prediction and charging coefficient errors](Figures/Five_model_metrics.png)
 
 *Figure 1. Lower values indicate smaller errors. The logarithmic scales keep the fixed model and the more accurate models visible together.*
 
@@ -29,7 +28,7 @@ Why can rollout error be smaller? Each one-step prediction inherits measurement 
 
 ## Voltage response on a mixed input
 
-![Sequence 227 showing input and gate voltages, charging coefficient, capacitor voltage and signed error](Figures Results/RC_response.png)
+![Sequence 227 showing input and gate voltages, charging coefficient, capacitor voltage and signed error](Figures/RC_response.png)
 
 *Figure 2. Read the panels from top to bottom. The gate changes the charging rate, which determines how quickly the capacitor follows the input. The bottom panel separates errors that are hard to see in the overlapping voltage traces.*
 
@@ -37,7 +36,7 @@ Sequence 227 is the first mixed test sequence by ID. At startup the fixed model 
 
 ## Performance by waveform
 
-![One-step and rollout errors for steps, ramps, multisine and mixed signals](Figures Results/Test_waveforms.png)
+![One-step and rollout errors for steps, ramps, multisine and mixed signals](Figures/Test_waveforms.png)
 
 *Figure 3. The best model depends on the input. RLS leads on steps, while NLS leads on the other three waveform families.*
 
@@ -74,26 +73,26 @@ Here $v_k$ is the capacitor voltage and $u_k$ is the input voltage. A small $B_k
 <details>
 <summary><strong>Compare the classical models during training and testing</strong></summary>
 
-![Convergence of classical estimators during training](Figures Results/01_training_convergence.png)
+![Convergence of classical estimators during training](Figures/01_training_convergence.png)
 
 The adaptive methods count processed samples. NLS counts optimizer iterations. Their horizontal axes measure different quantities.
 
-![Coefficient and voltage errors for the gate-dependent classical models on sequence 227](Figures Results/05_adaptive_tracking_detail.png)
+![Coefficient and voltage errors for the gate-dependent classical models on sequence 227](Figures/05_adaptive_tracking_detail.png)
 
 The large early NLMS voltage error makes the startup interval especially useful for comparing the fitted curves. The left panel uses pre-update coefficients, while the rollout on the right uses frozen weights.
 
-Additional plots show [classical test metrics](Figures Results/02_test_metrics.png), [the classical voltage response](Figures Results/03_test_response.png) and [errors by waveform and elapsed time](Figures Results/04_test_waveforms_and_time.png).
+Additional plots show [classical test metrics](Figures/02_test_metrics.png), [the classical voltage response](Figures/03_test_response.png) and [errors by waveform and elapsed time](Figures/04_test_waveforms_and_time.png).
 
 </details>
 
 <details>
 <summary><strong>Inspect Mamba training, checkpoint selection and tracking</strong></summary>
 
-![Mamba training and validation errors with a close-up of the optimizer transition](Figures Results/Mamba_training.png)
+![Mamba training and validation errors with a close-up of the optimizer transition](Figures/Mamba_training.png)
 
 Training switched from Adam to L-BFGS after 120 updates. Iteration 155 gave the selected validation RMSE of 14.34 mV against measured targets. The main test table uses clean targets.
 
-![Estimated charging rate across gate voltages and Mamba rollout error on sequence 227](Figures Results/Mamba_tracking.png)
+![Estimated charging rate across gate voltages and Mamba rollout error on sequence 227](Figures/Mamba_tracking.png)
 
 Mamba follows the overall sigmoid shape. On sequence 227, the largest negative voltage error occurs in the first half-second. The later errors are smaller even as the input continues to change.
 
